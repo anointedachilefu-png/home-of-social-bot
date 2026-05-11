@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home of Social - Digital Marketplace</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a1628;
+            --secondary: #1e3a8a;
+            --accent: #3b82f6;
+            --gold: #fbbf24;
+            --gold-dark: #d97706;
+            --success: #10b981;
+            --danger: #ef4444;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: rgba(30, 58, 138, 0.4);
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1e3a8a 50%, #0f172a 100%);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 22, 40, 0.9);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo-icon::before {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border: 3px solid white;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .logo-icon::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--primary);
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(251, 191, 36, 0.4);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            font-weight: 700;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-telegram {
+            background: linear-gradient(135deg, #0088cc, #005580);
+            color: white;
+            font-weight: 700;
+        }
+
+        .btn-telegram:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 136, 204, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #b91c1c);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, white, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: var(--glass);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge i {
+            color: var(--gold);
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: rgba(10, 22, 40, 0.95);
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            padding: 1rem;
+            backdrop-filter: blur(10px);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .floating-card.secure {
+            top: 10%;
+            right: -20px;
+            animation-delay: 0s;
+        }
+
+        .floating-card.delivery {
+            bottom: 15%;
+            left: -30px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .trust-bar {
+            margin-top: 3rem;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            text-align: center;
+        }
+
+        .trust-item i {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .trust-item h4 {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .trust-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Platforms Grid */
+        .platforms {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .platform-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 16px;
+            padding: 2rem 1rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .platform-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(59, 130, 246, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        }
+
+        .platform-card:hover::before {
+            opacity: 1;
+        }
+
+        .platform-icon {
+            font-size: 3rem;
+            margin-bottom: 0.75rem;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .platform-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .platform-card .stock {
+            color: var(--success);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 4rem 2rem;
+            background: linear-gradient(180deg, transparent, rgba(30, 58, 138, 0.2), transparent);
+        }
+
+        .steps-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 40px rgba(251, 191, 36, 0.1);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);
+        }
+
+        .step-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .step-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .step-connector {
+            position: absolute;
+            top: 50%;
+            left: 33.33%;
+            width: 33.33%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            transform: translateY(-50%);
+            z-index: -1;
+        }
+
+        /* Products Catalog */
+        .catalog {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .catalog-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent);
+        }
+
+        .product-header {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        .product-platform {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .product-platform i {
+            font-size: 2rem;
+        }
+
+        .product-platform h4 {
+            font-size: 1.25rem;
+        }
+
+        .product-platform span {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .product-badge {
+            background: var(--success);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .product-body {
+            padding: 1.5rem;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-features li {
+            padding: 0.5rem 0;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .product-features li i {
+            color: var(--success);
+            font-size: 0.8rem;
+        }
+
+        .product-footer {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(59, 130, 246, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        .price span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Payment Section */
+        .payment-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(180deg, transparent, rgba(30, 58, 138, 0.3), transparent);
+        }
+
+        .payment-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .payment-card {
+            background: var(--card-bg);
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(251,191,36,0.1), transparent);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .payment-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .payment-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+            color: var(--gold);
+        }
+
+        .payment-card .bank-details {
+            background: rgba(10, 22, 40, 0.8);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .bank-details .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .bank-details .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .bank-details .label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .bank-details .value {
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .copy-btn {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .payment-note {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--danger);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .payment-note i {
+            color: var(--danger);
+            margin-right: 0.5rem;
+        }
+
+        .payment-policy {
+            background: rgba(251, 191, 36, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .payment-policy h4 {
+            color: var(--gold);
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-policy p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 2rem;
+            background: linear-gradient(180deg, transparent, rgba(30, 58, 138, 0.15), transparent);
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-box {
+            background: var(--card-bg);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.75rem;
+            color: white;
+        }
+
+        .feature-box h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-box p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Community Section */
+        .community {
+            padding: 4rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .community-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .community-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .community-card i {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .community-card.whatsapp-card {
+            border-color: rgba(37, 211, 102, 0.3);
+        }
+
+        .community-card.whatsapp-card:hover {
+            border-color: #25d366;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.2);
+        }
+
+        .community-card.telegram-card {
+            border-color: rgba(0, 136, 204, 0.3);
+        }
+
+        .community-card.telegram-card:hover {
+            border-color: #0088cc;
+            box-shadow: 0 10px 30px rgba(0, 136, 204, 0.2);
+        }
+
+        .community-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .community-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 4rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .contact-card i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .contact-card a:hover {
+            color: var(--gold);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 22, 40, 0.95);
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 3rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            margin-top: 1rem;
+            line-height: 1.6;
+        }
+
+        .footer-links h4 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(59, 130, 246, 0.1);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal {
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            border: 1px solid var(--accent);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--danger);
+        }
+
+        .modal h2 {
+            margin-bottom: 1.5rem;
+            font-size: 1.75rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 8px;
+            background: rgba(10, 22, 40, 0.5);
+            color: var(--text);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .modal .btn {
+            width: 100%;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        /* Paywall Modal */
+        .paywall-modal {
+            max-width: 600px;
+            width: 95%;
+        }
+
+        .paywall-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .paywall-step {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            background: rgba(10, 22, 40, 0.6);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .paywall-step-number {
+            min-width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+        }
+
+        .paywall-step-content h4 {
+            margin-bottom: 0.25rem;
+            font-size: 1.1rem;
+        }
+
+        .paywall-step-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .paywall-warning {
+            background: rgba(239, 68, 68, 0.15);
+            border: 2px solid var(--danger);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .paywall-warning i {
+            font-size: 2rem;
+            color: var(--danger);
+            margin-bottom: 0.5rem;
+        }
+
+        .paywall-warning h4 {
+            color: var(--danger);
+            margin-bottom: 0.5rem;
+        }
+
+        .paywall-warning p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .paywall-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .paywall-actions .btn {
+            width: 100%;
+            justify-content: center;
+            padding: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--card-bg);
+            border: 1px solid var(--success);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transform: translateX(150%);
+            transition: transform 0.3s;
+            z-index: 3000;
+            backdrop-filter: blur(10px);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast i {
+            color: var(--success);
+            font-size: 1.25rem;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+
+            .step-connector {
+                display: none;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .community-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .trust-bar {
+                gap: 1.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .paywall-modal {
+                width: 95%;
+                padding: 1.5rem;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        .country-flag {
+            font-size: 1.2rem;
+            margin-right: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"></div>
+                HOME OF SOCIAL
+            </a>
+            
+            <div class="nav-links">
+                <a href="#catalog" class="active">Catalog</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#platforms">Platforms</a>
+                <a href="#community">Community</a>
+                <a href="#payment">Payment</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="auth-buttons">
+                <button class="btn btn-outline" onclick="openModal('login')">
+                    <i class="fas fa-user"></i> Sign In
+                </button>
+                <button class="btn btn-primary" onclick="openModal('register')">
+                    <i class="fas fa-wallet"></i> Register
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="badge" style="display: inline-flex; margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--primary); font-weight: 800; border: none;">
+                    <i class="fas fa-rocket"></i> NEW WEEK, NEW OPPORTUNITIES!
+                </div>
+                
+                <h1>Do You Need an Active Social Media Account?</h1>
+                <p class="subtitle">Buy legit & secure social media accounts from the right source. Trusted. Tested. Delivered. Your trusted source for social success.</p>
+                
+                <div class="hero-badges">
+                    <div class="badge">
+                        <i class="fas fa-shield-alt"></i> 100% Legit & Secure
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-bolt"></i> Instant Delivery
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-users"></i> Bulk Orders Welcome
+                    </div>
+                </div>
+
+                <div class="hero-cta">
+                    <button class="btn btn-gold" style="font-size: 1.1rem; padding: 1rem 2rem;" onclick="scrollToCatalog()">
+                        <i class="fas fa-shopping-cart"></i> ORDER NOW!
+                    </button>
+                    <a href="https://chat.whatsapp.com/LLcpZLrO89CDmWGRZ7u8xQ" target="_blank" class="btn btn-whatsapp" style="font-size: 1.1rem; padding: 1rem 2rem;">
+                        <i class="fab fa-whatsapp"></i> Join Community
+                    </a>
+                </div>
+
+                <div class="trust-bar">
+                    <div class="trust-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>100%</h4>
+                        <p>Legit & Secure</p>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-bolt"></i>
+                        <h4>Instant</h4>
+                        <p>Delivery Available</p>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-users"></i>
+                        <h4>Bulk</h4>
+                        <p>Orders Welcome</p>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-tag"></i>
+                        <h4>Affordable</h4>
+                        <p>Prices</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div style="background: linear-gradient(135deg, #1e3a8a, #0f172a); border-radius: 20px; padding: 2rem; min-height: 400px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                    <div style="text-align: center; z-index: 2;">
+                        <i class="fas fa-home" style="font-size: 5rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                        <h3 style="font-size: 2rem; margin-bottom: 0.5rem;">HOME OF SOCIAL</h3>
+                        <p style="color: var(--text-muted);">Your Trusted Source For Social Success</p>
+                        <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                            <i class="fab fa-facebook" style="font-size: 2rem; color: #1877f2;"></i>
+                            <i class="fab fa-instagram" style="font-size: 2rem; color: #e4405f;"></i>
+                            <i class="fab fa-tiktok" style="font-size: 2rem; color: white;"></i>
+                            <i class="fab fa-x-twitter" style="font-size: 2rem; color: white;"></i>
+                            <i class="fab fa-whatsapp" style="font-size: 2rem; color: #25d366;"></i>
+                        </div>
+                    </div>
+                    <div style="position: absolute; width: 300px; height: 300px; background: radial-gradient(circle, rgba(59,130,246,0.3), transparent); border-radius: 50%; top: -50px; right: -50px;"></div>
+                    <div style="position: absolute; width: 200px; height: 200px; background: radial-gradient(circle, rgba(251,191,36,0.2), transparent); border-radius: 50%; bottom: -30px; left: -30px;"></div>
+                </div>
+
+                <div class="floating-card secure">
+                    <i class="fas fa-shield-alt" style="color: var(--success);"></i>
+                    <div style="font-weight: 700;">100% Secure</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">Verified Accounts</div>
+                </div>
+
+                <div class="floating-card delivery">
+                    <i class="fas fa-clock" style="color: var(--gold);"></i>
+                    <div style="font-weight: 700;">24/7 Support</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">Always Available</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platforms Section -->
+    <section class="platforms" id="platforms">
+        <div class="section-header">
+            <h2>Available Platforms</h2>
+            <p>Choose from a wide range of social media accounts</p>
+        </div>
+        
+        <div class="platform-grid">
+            <div class="platform-card" onclick="filterProducts('facebook')">
+                <div class="platform-icon"><i class="fab fa-facebook" style="color: #1877f2;"></i></div>
+                <h3>Facebook</h3>
+                <div class="stock"><i class="fas fa-check-circle"></i> In Stock</div>
+            </div>
+            
+            <div class="platform-card" onclick="filterProducts('instagram')">
+                <div class="platform-icon"><i class="fab fa-instagram" style="color: #e4405f;"></i></div>
+                <h3>Instagram</h3>
+                <div class="stock"><i class="fas fa-check-circle"></i> In Stock</div>
+            </div>
+            
+            <div class="platform-card" onclick="filterProducts('tiktok')">
+                <div class="platform-icon"><i class="fab fa-tiktok" style="color: white;"></i></div>
+                <h3>TikTok</h3>
+                <div class="stock"><i class="fas fa-check-circle"></i> In Stock</div>
+            </div>
+            
+            <div class="platform-card" onclick="filterProducts('twitter')">
+                <div class="platform-icon"><i class="fab fa-x-twitter" style="color: white;"></i></div>
+                <h3>X (Twitter)</h3>
+                <div class="stock"><i class="fas fa-check-circle"></i> In Stock</div>
+            </div>
+            
+            <div class="platform-card" onclick="filterProducts('whatsapp')">
+                <div class="platform-icon"><i class="fab fa-whatsapp" style="color: #25d366;"></i></div>
+                <h3>WhatsApp</h3>
+                <div class="stock"><i class="fas fa-check-circle"></i> In Stock</div>
+            </div>
+            
+            <div class="platform-card" onclick="filterProducts('telegram')">
+                <div class="platform-icon"><i class="fab fa-telegram" style="color: #0088cc;"></i></div>
+                <h3>Telegram</h3>
+                <div class="stock"><i class="fas fa-check-circle"></i> In Stock</div>
+            </div>
+            
+            <div class="platform-card" onclick="filterProducts('snapchat')">
+                <div class="platform-icon"><i class="fab fa-snapchat" style="color: #fffc00;"></i></div>
+                <h3>Snapchat</h3>
+                <div class="stock"><i class="fas fa-check-circle"></i> In Stock</div>
+            </div>
+            
+            <div class="platform-card" onclick="filterProducts('messenger')">
+                <div class="platform-icon"><i class="fab fa-facebook-messenger" style="color: #00b2ff;"></i></div>
+                <h3>Messenger</h3>
+                <div class="stock"><i class="fas fa-check-circle"></i> In Stock</div>
+            </div>
+            
+            <div class="platform-card" onclick="filterProducts('googlevoice')">
+                <div class="platform-icon"><i class="fas fa-phone-alt" style="color: #4285f4;"></i></div>
+                <h3>Google Voice</h3>
+                <div class="stock"><i class="fas fa-check-circle"></i> In Stock</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-header">
+            <h2>How It Works</h2>
+            <p>Three simple steps from discovery to delivery</p>
+        </div>
+        
+        <div class="steps-container">
+            <div class="step-connector"></div>
+            
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Pick Products</h3>
+                <p>Browse our catalog, compare prices, and select the accounts that match your needs. Filter by platform and specifications.</p>
+                <a href="#catalog" style="color: var(--accent); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 1rem;">
+                    Start on catalog <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Make Payment</h3>
+                <p>Pay via PalmPay bank transfer to our verified account. Send screenshot of payment for confirmation.</p>
+                <a href="#payment" style="color: var(--accent); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 1rem;">
+                    View payment details <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Receive Account</h3>
+                <p>Once payment is confirmed, your account details are delivered instantly via WhatsApp or email.</p>
+                <div style="margin-top: 1rem; color: var(--success); font-weight: 600;">
+                    <i class="fas fa-bolt"></i> Instant delivery
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog" id="catalog">
+        <div class="section-header">
+            <h2>Account Catalog</h2>
+            <p>Browse our verified accounts with Nigerian pricing</p>
+        </div>
+        
+        <div class="catalog-filters">
+            <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+            <button class="filter-btn" onclick="filterProducts('facebook')">Facebook</button>
+            <button class="filter-btn" onclick="filterProducts('instagram')">Instagram</button>
+            <button class="filter-btn" onclick="filterProducts('tiktok')">TikTok</button>
+            <button class="filter-btn" onclick="filterProducts('twitter')">X/Twitter</button>
+            <button class="filter-btn" onclick="filterProducts('whatsapp')">WhatsApp</button>
+            <button class="filter-btn" onclick="filterProducts('telegram')">Telegram</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Products populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="community" id="community">
+        <div class="section-header">
+            <h2><i class="fas fa-users" style="color: var(--gold);"></i> Join Our Community</h2>
+            <p>Stay updated with latest stock and deals</p>
+        </div>
+        
+        <div class="community-grid">
+            <div class="community-card whatsapp-card">
+                <i class="fab fa-whatsapp" style="color: #25d366;"></i>
+                <h3>WhatsApp Community</h3>
+                <p>Join our WhatsApp group for instant updates on new stock, flash sales, and direct support from our team.</p>
+                <a href="https://chat.whatsapp.com/LLcpZLrO89CDmWGRZ7u8xQ" target="_blank" class="btn btn-whatsapp" style="width: 100%; justify-content: center;">
+                    <i class="fab fa-whatsapp"></i> Join WhatsApp Group
+                </a>
+            </div>
+            
+            <div class="community-card telegram-card">
+                <i class="fab fa-telegram" style="color: #0088cc;"></i>
+                <h3>Telegram Channel</h3>
+                <p>Follow our Telegram channel for catalog updates, pricing changes, and exclusive deals for members.</p>
+                <a href="https://t.me/home_of_socials_logz" target="_blank" class="btn btn-telegram" style="width: 100%; justify-content: center;">
+                    <i class="fab fa-telegram"></i> Join Telegram Channel
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="payment-section" id="payment">
+        <div class="payment-container">
+            <div class="section-header">
+                <h2><i class="fas fa-credit-card" style="color: var(--gold);"></i> Payment Details</h2>
+                <p>Pay via PalmPay Bank Transfer</p>
+            </div>
+
+            <div class="payment-policy">
+                <i class="fas fa-exclamation-circle" style="font-size: 2rem; color: var(--gold); margin-bottom: 0.5rem;"></i>
+                <h4>PAYMENT BEFORE SERVICE POLICY</h4>
+                <p>All orders require payment before delivery. No exceptions. Once payment is confirmed, your account will be delivered instantly.</p>
+            </div>
+            
+            <div class="payment-card">
+                <i class="fas fa-university" style="font-size: 3rem; color: var(--gold); margin-bottom: 1rem;"></i>
+                <h3>PalmPay Limited</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Bank Transfer / Mobile Banking</p>
+                
+                <div class="bank-details">
+                    <div class="detail-row">
+                        <span class="label">Bank Name</span>
+                        <span class="value">
+                            PalmPay Limited
+                            <button class="copy-btn" onclick="copyText('PalmPay Limited')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Account Number</span>
+                        <span class="value" style="color: var(--gold); font-size: 1.3rem;">
+                            903 550 9566
+                            <button class="copy-btn" onclick="copyText('9035509566')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Account Name</span>
+                        <span class="value">
+                            ANOINTED IFECHIDERE ACHILEFU
+                            <button class="copy-btn" onclick="copyText('ANOINTED IFECHIDERE ACHILEFU')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </span>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap;">
+                    <a href="https://wa.me/2348058846579?text=Hi,%20I%20just%20made%20a%20payment%20for%20accounts" target="_blank" class="btn btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> Send Payment Proof
+                    </a>
+                    <button class="btn btn-outline" onclick="copyAllDetails()">
+                        <i class="fas fa-copy"></i> Copy All Details
+                    </button>
+                </div>
+
+                <div class="payment-note">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>Important:</strong> After making payment, please send a screenshot of the transfer receipt via WhatsApp for instant confirmation and account delivery. Use your registered name as transfer narration.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-header">
+            <h2>Why Buy From Us?</h2>
+            <p>Trusted by many, delivering excellence every time</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>100% Legit & Secure</h3>
+                <p>Every account is verified and secure. We guarantee the authenticity of all our products with full replacement policy.</p>
+            </div>
+            
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                <h3>Instant Delivery</h3>
+                <p>Get your accounts delivered instantly after payment confirmation. No waiting, no delays—immediate access.</p>
+            </div>
+            
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-users"></i></div>
+                <h3>Bulk Orders Welcome</h3>
+                <p>Need multiple accounts? We handle bulk orders with special pricing and dedicated support for large quantities.</p>
+            </div>
+            
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-tag"></i></div>
+                <h3>Affordable Prices</h3>
+                <p>Competitive Naira pricing without compromising quality. Best value for verified social media accounts in Nigeria.</p>
+            </div>
+            
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-thumbs-up"></i></div>
+                <h3>Trusted By Many</h3>
+                <p>Join thousands of satisfied customers who trust Home of Social for their social media growth needs.</p>
+            </div>
+            
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                <h3>24/7 Support</h3>
+                <p>Our team is always available to assist you. Contact us anytime via WhatsApp, call, or email for quick help.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Growth Banner -->
+    <section style="padding: 3rem 2rem; max-width: 1200px; margin: 0 auto;">
+        <div style="background: linear-gradient(135deg, rgba(30,58,138,0.6), rgba(10,22,40,0.8)); border: 1px solid var(--accent); border-radius: 20px; padding: 3rem; text-align: center; position: relative; overflow: hidden;">
+            <div style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: radial-gradient(circle, rgba(251,191,36,0.3), transparent); border-radius: 50%;"></div>
+            <i class="fas fa-rocket" style="font-size: 3rem; color: var(--gold); margin-bottom: 1rem;"></i>
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">NEW WEEK, NEW GROWTH!</h2>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 1.5rem; line-height: 1.6;">
+                Get the social media accounts you need to grow your business, increase engagement, and stay ahead of the competition.
+            </p>
+            <p style="font-style: italic; color: var(--gold); font-size: 1.25rem; font-weight: 600;">
+                Buy Smart, Grow Fast!
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <h2>Get In Touch</h2>
+            <p>Limited Stock Available – Message Us Now!</p>
+        </div>
+        
+        <div class="contact-grid">
+            <div class="contact-card">
+                <i class="fab fa-whatsapp"></i>
+                <h3>WhatsApp</h3>
+                <a href="https://wa.me/2348058846579" target="_blank">+234 805 884 6579</a>
+            </div>
+            
+            <div class="contact-card">
+                <i class="fas fa-phone-alt"></i>
+                <h3>Phone</h3>
+                <a href="tel:+2348169326856">+234 816 932 6856</a>
+            </div>
+            
+            <div class="contact-card">
+                <i class="fas fa-envelope"></i>
+                <h3>Email</h3>
+                <a href="mailto:homeofsocial@gmail.com">homeofsocial@gmail.com</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div style="display: flex; align-items: center; gap: 0.75rem; font-size: 1.5rem; font-weight: 800;">
+                    <div class="logo-icon" style="width: 35px; height: 35px;"></div>
+                    HOME OF SOCIAL
+                </div>
+                <p>Your trusted source for social success. We provide legit, secure, and affordable social media accounts to help you grow your online presence.</p>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <a href="https://chat.whatsapp.com/LLcpZLrO89CDmWGRZ7u8xQ" target="_blank" style="width: 40px; height: 40px; background: var(--card-bg); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text); text-decoration: none; border: 1px solid rgba(59,130,246,0.3);"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://t.me/home_of_socials_logz" target="_blank" style="width: 40px; height: 40px; background: var(--card-bg); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text); text-decoration: none; border: 1px solid rgba(59,130,246,0.3);"><i class="fab fa-telegram"></i></a>
+                    <a href="#" style="width: 40px; height: 40px; background: var(--card-bg); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text); text-decoration: none; border: 1px solid rgba(59,130,246,0.3);"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" style="width: 40px; height: 40px; background: var(--card-bg); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text); text-decoration: none; border: 1px solid rgba(59,130,246,0.3);"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#catalog">Catalog</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#platforms">Platforms</a></li>
+                    <li><a href="#payment">Payment</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Facebook Accounts</a></li>
+                    <li><a href="#">Instagram Accounts</a></li>
+                    <li><a href="#">TikTok Accounts</a></li>
+                    <li><a href="#">WhatsApp/Telegram</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p> 2026 Home of Social. All rights reserved. | Trusted. Tested. Delivered.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <!-- Login Modal -->
+        <div class="modal" id="loginModal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <h2><i class="fas fa-user-circle" style="color: var(--accent);"></i> Sign In</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Access your account and order history</p>
+            
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email or Username</label>
+                    <input type="text" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+            </form>
+            <p style="text-align: center; margin-top: 1.5rem; color: var(--text-muted);">
+                Don't have an account? <a href="#" onclick="switchModal('register')" style="color: var(--accent);">Register</a>
+            </p>
+        </div>
+
+        <!-- Register Modal -->
+        <div class="modal" id="registerModal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <h2><i class="fas fa-user-plus" style="color: var(--gold);"></i> Create Account</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Join Home of Social today</p>
+            
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="e.g. 0805 884 6579" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Create a password" required>
+                </div>
+                <button type="submit" class="btn btn-gold">
+                    <i class="fas fa-user-plus"></i> Register
+                </button>
+            </form>
+            <p style="text-align: center; margin-top: 1.5rem; color: var(--text-muted);">
+                Already have an account? <a href="#" onclick="switchModal('login')" style="color: var(--accent);">Sign In</a>
+            </p>
+        </div>
+
+        <!-- Paywall Modal -->
+        <div class="modal paywall-modal" id="paywallModal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <i class="fas fa-lock" style="font-size: 3rem; color: var(--gold);"></i>
+                <h2 style="margin-top: 1rem;">Complete Your Order</h2>
+                <p style="color: var(--text-muted);">Payment required before service delivery</p>
+            </div>
+
+            <div class="paywall-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h4>PAY BEFORE SERVICE</h4>
+                <p>All orders require upfront payment. No delivery before confirmation. No exceptions.</p>
+            </div>
+
+            <div class="paywall-steps">
+                <div class="paywall-step">
+                    <div class="paywall-step-number">1</div>
+                    <div class="paywall-step-content">
+                        <h4>Review Your Order</h4>
+                        <p id="paywallProduct">Selected product will appear here</p>
+                    </div>
+                </div>
+                <div class="paywall-step">
+                    <div class="paywall-step-number">2</div>
+                    <div class="paywall-step-content">
+                        <h4>Make Payment</h4>
+                        <p>Transfer to PalmPay: 903 550 9566 (ANOINTED IFECHIDERE ACHILEFU)</p>
+                    </div>
+                </div>
+                <div class="paywall-step">
+                    <div class="paywall-step-number">3</div>
+                    <div class="paywall-step-content">
+                        <h4>Send Proof</h4>
+                        <p>WhatsApp screenshot to +234 805 884 6579 for instant delivery</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="paywall-actions">
+                <a href="https://wa.me/2348058846579?text=Hi,%20I%20want%20to%20place%20an%20order%20and%20make%20payment" target="_blank" class="btn btn-whatsapp" style="font-size: 1.1rem;">
+                    <i class="fab fa-whatsapp"></i> Proceed to WhatsApp Payment
+                </a>
+                <button class="btn btn-outline" onclick="showPaymentDetails()">
+                    <i class="fas fa-university"></i> View Bank Details
+                </button>
+                <button class="btn btn-danger" onclick="closeModal()">
+                    <i class="fas fa-times"></i> Cancel Order
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <div>
+            <div style="font-weight: 700;" id="toastTitle">Success</div>
+            <div style="font-size: 0.9rem; color: var(--text-muted);" id="toastMessage">Operation completed successfully</div>
+        </div>
+    </div>
+
+    <script>
+        // Product Data with exact pricing
+        const products = [
+            // Facebook
+            { id: 1, platform: 'facebook', name: 'Facebook', icon: 'fab fa-facebook', color: '#1877f2', type: '200+ Friends', price: '₦7,500', rawPrice: 7500, features: ['200+ real friends', 'Aged account', 'Email verified', 'Ready to use'] },
+            { id: 2, platform: 'facebook', name: 'Facebook', icon: 'fab fa-facebook', color: '#1877f2', type: '500 Friends', price: '₦8,500', rawPrice: 8500, features: ['500 real friends', 'High engagement', 'Profile complete', 'Instant delivery'] },
+            { id: 3, platform: 'facebook', name: 'Facebook', icon: 'fab fa-facebook', color: '#1877f2', type: '1000 Friends', price: '₦12,000', rawPrice: 12000, features: ['1000 real friends', 'Established account', 'High trust score', 'Business ready'] },
+            
+            // Instagram
+            { id: 4, platform: 'instagram', name: 'Instagram', icon: 'fab fa-instagram', color: '#e4405f', type: '100 Followers', price: '₦5,000', rawPrice: 5000, features: ['100 real followers', 'New account', 'Clean history', 'Instant transfer'] },
+            { id: 5, platform: 'instagram', name: 'Instagram', icon: 'fab fa-instagram', color: '#e4405f', type: '1000 Followers', price: '₦9,500', rawPrice: 9500, features: ['1000 real followers', 'Organic growth', 'High engagement', 'Niche ready'] },
+            
+            // Twitter/X
+            { id: 6, platform: 'twitter', name: 'X (Twitter)', icon: 'fab fa-x-twitter', color: 'white', type: '100-200 Followers', price: '₦6,500', rawPrice: 6500, features: ['100-200 followers', 'Aged account', 'Clean timeline', 'Instant delivery'] },
+            { id: 7, platform: 'twitter', name: 'X (Twitter)', icon: 'fab fa-x-twitter', color: 'white', type: '1000 Followers', price: '₦22,000', rawPrice: 22000, features: ['1000 real followers', 'High reputation', 'Tweet history', 'Premium ready'] },
+            
+            // TikTok
+            { id: 8, platform: 'tiktok', name: 'TikTok UK', icon: 'fab fa-tiktok', color: 'white', type: '0 Followers', country: '🇬🇧', price: '₦1,500', rawPrice: 1500, features: ['UK account', 'Fresh creation', 'Unique device', 'Full access'] },
+            { id: 9, platform: 'tiktok', name: 'TikTok USA', icon: 'fab fa-tiktok', color: 'white', type: '0 Followers', country: '🇺🇸', price: '₦1,500', rawPrice: 1500, features: ['USA account', 'Fresh creation', 'Unique device', 'Full access'] },
+            { id: 10, platform: 'tiktok', name: 'TikTok Canada', icon: 'fab fa-tiktok', color: 'white', type: '0 Followers', country: '🇨🇦', price: '₦1,500', rawPrice: 1500, features: ['Canada account', 'Fresh creation', 'Unique device', 'Full access'] },
+            { id: 11, platform: 'tiktok', name: 'TikTok UK/USA/CA', icon: 'fab fa-tiktok', color: 'white', type: '100-500 Followers', price: '₦5,000', rawPrice: 5000, features: ['100-500 followers', 'Regional account', 'Active engagement', 'Monetization ready'] },
+            { id: 12, platform: 'tiktok', name: 'TikTok UK/USA/CA', icon: 'fab fa-tiktok', color: 'white', type: '1000 Followers', price: '₦15,000', rawPrice: 15000, features: ['1000 real followers', 'High view count', 'Monetization enabled', 'Analytics access'] },
+            
+            // WhatsApp
+            { id: 13, platform: 'whatsapp', name: 'WhatsApp USA', icon: 'fab fa-whatsapp', color: '#25d366', type: 'USA Number', country: '🇺🇸', price: '₦4,500', rawPrice: 4500, features: ['USA phone number', 'Business ready', 'Full access', 'Instant delivery'] },
+            { id: 14, platform: 'whatsapp', name: 'WhatsApp UK', icon: 'fab fa-whatsapp', color: '#25d366', type: 'UK Number', country: '🇬🇧', price: '₦6,500', rawPrice: 6500, features: ['UK phone number', 'Business ready', 'Full access', 'Instant delivery'] },
+            
+            // Telegram
+            { id: 15, platform: 'telegram', name: 'Telegram USA', icon: 'fab fa-telegram', color: '#0088cc', type: 'USA Account', country: '🇺🇸', price: '₦5,000', rawPrice: 5000, features: ['USA number', 'Channel ready', 'Full access', 'Instant delivery'] },
+            { id: 16, platform: 'telegram', name: 'Telegram UK', icon: 'fab fa-telegram', color: '#0088cc', type: 'UK Account', country: '🇬🇧', price: '₦7,000', rawPrice: 7000, features: ['UK number', 'Channel ready', 'Full access', 'Instant delivery'] }
+        ];
+
+        // Render Products
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('productsGrid');
+            const filtered = filter === 'all' ? products : products.filter(p => p.platform === filter);
+            
+            grid.innerHTML = filtered.map(product => `
+                <div class="product-card" data-platform="${product.platform}">
+                    <div class="product-header">
+                        <div class="product-platform">
+                            <i class="${product.icon}" style="color: ${product.color};"></i>
+                            <div>
+                                <h4>${product.country ? '<span class="country-flag">' + product.country + '</span>' : ''}${product.name}</h4>
+                                <span>${product.type}</span>
+                            </div>
+                        </div>
+                        <div class="product-badge">In Stock</div>
+                    </div>
+                    <div class="product-body">
+                        <ul class="product-features">
+                            ${product.features.map(f => `<li><i class="fas fa-check"></i> ${f}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="product-footer">
+                        <div class="price">${product.price}</div>
+                        <button class="btn btn-primary" onclick="openPaywall(${product.id})">
+                            <i class="fas fa-cart-plus"></i> Order Now
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Products
+        function filterProducts(platform) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(platform) || (platform === 'all' && btn.textContent === 'All')) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            const grid = document.getElementById('productsGrid');
+            grid.style.opacity = '0';
+            grid.style.transform = 'translateY(20px)';
+            grid.style.transition = 'all 0.3s';
+            
+            setTimeout(() => {
+                renderProducts(platform);
+                grid.style.opacity = '1';
+                grid.style.transform = 'translateY(0)';
+            }, 300);
+        }
+
+        // Paywall Function
+        let selectedProduct = null;
+
+        function openPaywall(productId) {
+            selectedProduct = products.find(p => p.id === productId);
+            if (!selectedProduct) return;
+            
+            document.getElementById('paywallProduct').innerHTML = `
+                <strong style="color: var(--gold);">${selectedProduct.name} ${selectedProduct.type}</strong> - 
+                <strong>${selectedProduct.price}</strong>
+            `;
+            
+            const overlay = document.getElementById('modalOverlay');
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(m => m.style.display = 'none');
+            document.getElementById('paywallModal').style.display = 'block';
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Copy Functions
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Copied!', `${text} copied to clipboard`);
+            }).catch(() => {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast('Copied!', `${text} copied to clipboard`);
+            });
+        }
+
+        function copyAllDetails() {
+            const details = `Bank: PalmPay Limited\nAccount Number: 9035509566\nAccount Name: ANOINTED IFECHIDERE ACHILEFU`;
+            copyText(details);
+        }
+
+        // Modal Functions
+        function openModal(type) {
+            const overlay = document.getElementById('modalOverlay');
+            const modals = ['loginModal', 'registerModal', 'paywallModal'];
+            
+            modals.forEach(m => document.getElementById(m).style.display = 'none');
+            
+            if (type === 'login') document.getElementById('loginModal').style.display = 'block';
+            if (type === 'register') document.getElementById('registerModal').style.display = 'block';
+            
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            if (event && event.target !== document.getElementById('modalOverlay') && !event.target.classList.contains('modal-close') && event.target.closest('.modal-close') === null) {
+                if (event.target !== document.getElementById('modalOverlay')) return;
+            }
+            
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+            selectedProduct = null;
+        }
+
+        function switchModal(type) {
+            closeModal();
+            setTimeout(() => openModal(type), 300);
+        }
+
+        function showPaymentDetails() {
+            closeModal();
+            setTimeout(() => {
+                document.getElementById('payment').scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+        }
+
+        function scrollToCatalog() {
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Form Handlers
+        function handleLogin(e) {
+            e.preventDefault();
+            closeModal();
+            showToast('Welcome Back!', 'You have successfully signed in');
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            closeModal();
+            showToast('Account Created!', 'Welcome to Home of Social');
+        }
+
+        // Toast
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Nav Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(10, 22, 40, 0.98)';
+                nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.3)';
+            } else {
+                nav.style.background = 'rgba(10, 22, 40, 0.9)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+
+        // Initialize
+        renderProducts();
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.platform-card, .step-card, .feature-box, .product-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
